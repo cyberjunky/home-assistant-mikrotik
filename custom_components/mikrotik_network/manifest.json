@@ -1,8 +1,10 @@
 {
   "domain": "mikrotik_network",
   "name": "MikroTik Network",
+  "categories": ["computers_network.routers_network", "presence_location.network_presence"],
   "codeowners": ["@cyberjunky"],
   "config_flow": true,
+  "connectivity": ["network"],
   "dependencies": [],
   "documentation": "https://github.com/cyberjunky/home-assistant-mikrotik",
   "integration_type": "hub",
