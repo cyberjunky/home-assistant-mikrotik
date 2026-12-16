@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow, OptionsFlowWithReload
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
@@ -128,7 +128,7 @@ class MikroTikConfigFlow(ConfigFlow, domain=DOMAIN):
         return MikroTikOptionsFlow()
 
 
-class MikroTikOptionsFlow(OptionsFlow):
+class MikroTikOptionsFlow(OptionsFlowWithReload):
     """Tracking the network's devices: on for the router, usually off for switches and access points."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:

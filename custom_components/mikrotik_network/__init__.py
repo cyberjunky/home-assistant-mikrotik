@@ -33,13 +33,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: MikroTikConfigEntry) -> 
         await hass.async_add_executor_job(api.close)
         raise
     entry.runtime_data = coordinator
-    entry.async_on_unload(entry.add_update_listener(_options_changed))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
-
-
-async def _options_changed(hass: HomeAssistant, entry: MikroTikConfigEntry) -> None:
-    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: MikroTikConfigEntry) -> bool:

@@ -63,6 +63,19 @@ async def test_reauth(hass: HomeAssistant, fake_api) -> None:
     await hass.async_block_till_done()
 
 
+async def test_reauth_loaded_entry_reloads_once(hass: HomeAssistant, fake_api, caplog) -> None:
+    entry = MockConfigEntry(domain=DOMAIN, unique_id="GW0001", data={**GOOD, "port": 8728})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    result = await entry.start_reauth_flow(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"username": USER, "password": PASSWORD})
+    assert result["reason"] == "reauth_successful"
+    await hass.async_block_till_done()
+    assert "has an update listener" not in caplog.text
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+
+
 async def test_options(hass: HomeAssistant, fake_api) -> None:
     entry = MockConfigEntry(domain=DOMAIN, unique_id="GW0001", data={**GOOD, "port": 8728})
     entry.add_to_hass(hass)
