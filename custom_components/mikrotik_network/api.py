@@ -56,7 +56,7 @@ class RouterOS:
         }
         if self._ssl:
             # RouterOS ships a self-signed certificate
-            context = ssl.create_default_context()
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
             context.check_hostname = False
             context.verify_mode = ssl.CERT_NONE
             kwargs["ssl_wrapper"] = context.wrap_socket
